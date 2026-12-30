@@ -84,6 +84,23 @@ public struct CloudflareAccess: Sendable, Equatable {
         oauthSession = nil
     }
 
+    /// Compare the secure WebSocket endpoint against the paired HTTPS origin.
+    /// Keep the original WSS URL and fetch a fresh grant on each reconnect.
+    func authorizeWebSocket(_ request: URLRequest) async throws -> URLRequest {
+        guard let url = request.url,
+              var parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              parts.scheme?.lowercased() == "wss", parts.user == nil, parts.password == nil else {
+            return request
+        }
+        parts.scheme = "https"
+        guard let httpsURL = parts.url else { return request }
+        var handshake = request
+        handshake.url = httpsURL
+        handshake = try await authorizeCurrent(handshake)
+        handshake.url = url
+        return handshake
+    }
+
     func authorizeCurrent(_ request: URLRequest) async throws -> URLRequest {
         guard let oauthSession else { return authorize(request) }
         guard let url = request.url, HubURLNormalization.normalize(url.absoluteString) == origin else { return request }

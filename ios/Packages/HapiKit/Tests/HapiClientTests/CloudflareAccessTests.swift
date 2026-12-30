@@ -6,6 +6,24 @@ import Testing
 @testable import HapiClient
 
 struct CloudflareAccessTests {
+    @Test func terminalHandshakeUsesAccessOnlyForThePairedSecureOrigin() async throws {
+        let hub = try #require(URL(string: testHubURLString))
+        let token = "header.payload.signature"
+        let access = try #require(CloudflareAccess(hubURL: hub, token: token))
+        let socket = try #require(TerminalSocketCodec.webSocketURL(from: hub))
+        let request = try await access.authorizeWebSocket(URLRequest(url: socket))
+        #expect(request.url == socket)
+        #expect(request.value(forHTTPHeaderField: "CF-Access-Token") == token)
+        #expect(request.value(forHTTPHeaderField: "Authorization") == nil)
+        for destination in ["ws://hub.test", "wss://other.test", "wss://hub.test:8443", "wss://user@hub.test"] {
+            let url = try #require(URL(string: destination))
+            let target = URLRequest(url: url)
+            let unsigned = try await access.authorizeWebSocket(target)
+            #expect(unsigned.value(forHTTPHeaderField: "CF-Access-Token") == nil)
+            #expect(CloudflareAccess.redirectedRequest(from: request, to: target) == nil)
+        }
+    }
+
     @Test(arguments: [false, true])
     func listRefreshDistinguishesCloudflareBlocksFromHubDenials(isHubDenial: Bool) async throws {
         let harness = try makeHarness(jwt: freshJWT(), cloudflareAccessToken: "header.payload.signature")

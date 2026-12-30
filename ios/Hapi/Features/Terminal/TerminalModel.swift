@@ -223,7 +223,7 @@ final class TerminalModel {
                     }
                     return try? await auth.validToken()
                 }
-            ))
+            ), transport: URLSessionTerminalWebSocketTransport(cloudflareAccess: auth.cloudflareAccess))
         }
         socketClient = client
         hasCreatedShellForCurrentConnection = false

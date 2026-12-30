@@ -38,19 +38,25 @@ public protocol TerminalWebSocketTransport: Sendable {
 public final class URLSessionTerminalWebSocketTransport: TerminalWebSocketTransport, @unchecked Sendable {
     private let session: URLSession
 
-    public init(session: URLSession? = nil) {
+    private let cloudflareAccess: CloudflareAccess?
+
+    public init(session: URLSession? = nil, cloudflareAccess: CloudflareAccess? = nil) {
+        self.cloudflareAccess = cloudflareAccess
         if let session {
             self.session = session
         } else {
             let config = URLSessionConfiguration.default
             config.waitsForConnectivity = false
-            self.session = URLSession(configuration: config)
+            self.session = URLSession(configuration: config, delegate: CloudflareAccessRedirectDelegate(), delegateQueue: nil)
         }
     }
 
     public func connect(url: URL) async throws -> any TerminalWebSocketConnection {
         var request = URLRequest(url: url)
         request.timeoutInterval = 20
+        if let cloudflareAccess {
+            request = try await cloudflareAccess.authorizeWebSocket(request)
+        }
         let task = session.webSocketTask(with: request)
         // Allow large bursty terminal repaints (TUI redraws / scrollback replays up to 4 MiB).
         task.maximumMessageSize = 4 * 1024 * 1024
