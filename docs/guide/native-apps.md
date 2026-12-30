@@ -108,7 +108,7 @@ HAPI application, and configure **Advanced settings** as follows.
 | Managed OAuth | On |
 | Allow localhost clients | Off |
 | Allow loopback clients | Off |
-| Allowed redirect URIs | `run.hapi.app:/oauth/callback` |
+| Allowed redirect URIs | `ca.schnobb.hapi:/oauth/callback` |
 | Grant session duration | Choose how long users can renew before signing in again. We recommend 1 month. |
 | Access token lifetime | Default (15 minutes) |
 

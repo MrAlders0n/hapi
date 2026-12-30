@@ -126,7 +126,7 @@ private struct CloudflareManualRenewalView: View {
 
 @MainActor @Observable
 final class CloudflareBrowserFlow: NSObject, ASWebAuthenticationPresentationContextProviding {
-    private static let callbackScheme = "run.hapi.app"
+    private static let callbackScheme = "ca.schnobb.hapi"
     private static let callbackURI = callbackScheme + ":/oauth/callback"
 
     private(set) var isRunning = false

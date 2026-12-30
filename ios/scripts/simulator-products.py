@@ -61,7 +61,7 @@ def validate(root, key):
             not any(value.get(k) for value in (config, target)
                     for k in ("OnlyTestIdentifiers", "SkipTestIdentifiers")), "filtered or disabled tests")
     require(target["BlueprintName"] == "HapiTests" and
-            target["TestHostBundleIdentifier"] == "run.hapi.app" and
+            target["TestHostBundleIdentifier"] == "ca.schnobb.hapi" and
             target["TestHostPath"] == "__TESTROOT__/Debug-iphonesimulator/Hapi.app" and
             target["TestBundlePath"] == "__TESTHOST__/PlugIns/HapiTests.xctest", "wrong test plan")
 

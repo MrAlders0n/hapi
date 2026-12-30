@@ -34,12 +34,12 @@ class SimulatorProductsTests(unittest.TestCase):
             bundle.mkdir(parents=True)
             info = {"CFBundleExecutable": bundle.stem, "CFBundleSupportedPlatforms": ["iPhoneSimulator"]}
             if bundle == host:
-                info["CFBundleIdentifier"] = "run.hapi.app"
+                info["CFBundleIdentifier"] = "ca.schnobb.hapi"
             (bundle / "Info.plist").write_bytes(plistlib.dumps(info))
             binary = bundle / bundle.stem
             binary.write_bytes(bytes.fromhex("cffaedfe0c000001"))
             binary.chmod(0o755)
-        target = {"BlueprintName": "HapiTests", "TestHostBundleIdentifier": "run.hapi.app",
+        target = {"BlueprintName": "HapiTests", "TestHostBundleIdentifier": "ca.schnobb.hapi",
                   "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Hapi.app",
                   "TestBundlePath": "__TESTHOST__/PlugIns/HapiTests.xctest"}
         plan = {"TestConfigurations": [{"IsEnabled": True, "TestTargets": [target]}]}

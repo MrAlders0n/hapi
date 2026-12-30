@@ -486,9 +486,9 @@ resizing, notification navigation, and background/foreground reconnection.
 The same `Hapi` target and notification extension build for Mac Catalyst with
 the Mac idiom (`TARGETED_DEVICE_FAMILY = 1,2,6`, "Optimize Interface for
 Mac"), so windows render 1:1 with native Mac controls instead of the 77 %
-scaled iPad app. The Mac app keeps the `run.hapi.app` bundle ID (no derived
+scaled iPad app. The Mac app keeps the `ca.schnobb.hapi` bundle ID (no derived
 `maccatalyst.` prefix): it is the same App Store purchase and replaces the
-iPad app on Apple silicon Macs. Both use the `~/Library/Containers/run.hapi.app`
+iPad app on Apple silicon Macs. Both use the `~/Library/Containers/ca.schnobb.hapi`
 container and the same Keychain group, so existing pairings (and the
 notification permission) carry over; a locally signed Catalyst build opened
 directly into the iPad app's paired hub. Mac signing uses `Hapi-macOS.entitlements` /
@@ -777,7 +777,7 @@ TEST_RUNNER_HAPI_HOME_CAPTURE=/tmp/hapi-home-review \
   `GENERATE_INFOPLIST_FILE` + `INFOPLIST_KEY_*` build settings. The modern
   out-of-process `PhotosPicker` needs **no** photo-library permission, so
   there is no `NSPhotoLibraryUsageDescription`.
-- `run.hapi.app` is the bundle id; signing is `Automatic` and CI builds
+- `ca.schnobb.hapi` is the bundle id; signing is `Automatic` and CI builds
   with `CODE_SIGNING_ALLOWED=NO`.
 - CI uses the runner's default Xcode; each job prints `xcodebuild -version`
   first so failures are attributable to a toolchain bump.
